@@ -15,6 +15,9 @@ After=ignition-complete.target
 # So that /etc/fstab's x-initrd.mount entries are read (again) later
 Before=initrd-parse-etc.service
 
+# Without DefaultDependencies the target would be reached without us
+Before=firstboot.target
+
 Conflicts=initrd-switch-root.target umount.target
 Conflicts=dracut-emergency.service emergency.service emergency.target
 
